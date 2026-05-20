@@ -48,12 +48,16 @@ const startServer = async () => {
   await connectDB();
   await seedDefaultAdmin();
 
-  app.listen(PORT, () => {
-    console.log(`TrustCom Admin Server running on port ${PORT}`);
-  });
+  if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+      console.log(`TrustCom Admin Server running on port ${PORT}`);
+    });
+  }
 };
 
 startServer().catch((err) => {
   console.error('Failed to start server:', err.message);
   process.exit(1);
 });
+
+export default app;
